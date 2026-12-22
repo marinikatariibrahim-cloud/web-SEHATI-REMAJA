@@ -1,0 +1,6 @@
+{
+  "name": "Sehati Remaja",
+  "description": "Aplikasi web skrining kesehatan komprehensif, evaluasi cepat 3 menit, triase zona aksi ganda dengan maskot Mochi, dan ruang curhat dua jalur yang ramah bagi remaja.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
