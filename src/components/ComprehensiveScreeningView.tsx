@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, RotateCcw } from 'lucide-react';
 import {
-  FFQ_ITEMS,
+    FFQ_ITEMS,
   FFQ_OPTIONS,
-  GRADE_OPTIONS,
   LIVING_ENV_OPTIONS,
   POCKET_MONEY_OPTIONS,
   SDQ_ITEMS,
@@ -36,9 +35,10 @@ function createEmptyForm(): ComprehensiveFormData {
   return {
     socio: {
       nameOrInitial: '',
-      age: '',
-      grade: '',
+            age: '',
+      grade: '-',
       gender: '',
+
       weightKg: '',
       heightCm: '',
       pocketMoney: '',
@@ -120,10 +120,9 @@ export function ComprehensiveScreeningView({
 
     if (targetStep === 0) {
       if (!form.socio.nameOrInitial.trim()) missing.push('Nama/Inisial');
-      const ageNum = Number(form.socio.age);
-      if (!form.socio.age.trim() || ageNum < 10 || ageNum > 21) missing.push('Usia (10–21 tahun)');
-      if (!form.socio.grade) missing.push('Kelas/Jenjang');
-      if (!form.socio.gender) missing.push('Jenis Kelamin');
+          const ageNum = Number(form.socio.age);
+      if (!form.socio.age.trim() || ageNum < 10 || ageNum > 24) missing.push('Umur (10–24 tahun)');
+           if (!form.socio.gender) missing.push('Jenis Kelamin');
       const w = Number(form.socio.weightKg);
       if (!form.socio.weightKg.trim() || w < 15 || w > 180) missing.push('Berat Badan');
       const h = Number(form.socio.heightCm);
@@ -468,15 +467,15 @@ export function ComprehensiveScreeningView({
                 />
               </label>
 
-              <label className="space-y-1.5 block">
+                            <label className="space-y-1.5 block">
                 <span className="text-sm font-medium text-[#1C2A25]">
-                  Usia (tahun) <span className="text-[#892C27]">*</span>
+                  Umur (10–24 tahun) <span className="text-[#892C27]">*</span>
                 </span>
                 <input
                   type="number"
                   min={10}
-                  max={21}
-                  placeholder="Contoh: 15"
+                  max={24}
+                  placeholder="Contoh: 16"
                   value={form.socio.age}
                   onChange={(e) => {
                     clearError();
@@ -487,27 +486,6 @@ export function ComprehensiveScreeningView({
                   }}
                   className="w-full min-h-[46px] rounded-xl border border-[#CFDCD5] px-4 text-sm text-[#1C2A25] bg-[#FAFDFB] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#3B6B5C]"
                 />
-              </label>
-
-              <label className="space-y-1.5 block sm:col-span-2">
-                <span className="text-sm font-medium text-[#1C2A25]">
-                  Kelas / Jenjang Pendidikan <span className="text-[#892C27]">*</span>
-                </span>
-                <select
-                  value={form.socio.grade}
-                  onChange={(e) => {
-                    clearError();
-                    setForm((p) => ({ ...p, socio: { ...p.socio, grade: e.target.value } }));
-                  }}
-                  className="w-full min-h-[46px] rounded-xl border border-[#CFDCD5] px-4 text-sm text-[#1C2A25] bg-[#FAFDFB] focus:outline-none focus:ring-2 focus:ring-[#3B6B5C]"
-                >
-                  <option value="">— Pilih kelas / jenjang —</option>
-                  {GRADE_OPTIONS.map((g) => (
-                    <option key={g} value={g}>
-                      {g}
-                    </option>
-                  ))}
-                </select>
               </label>
 
               <label className="space-y-1.5 block">
